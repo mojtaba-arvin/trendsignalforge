@@ -1,131 +1,119 @@
-# Project Positioning and Repository Metadata
+# TrendSignalForge — Project Positioning and Repository Metadata
 
-This document records the evidence-based product description and public discovery metadata for GitHub Repository Bootstrap. It is intended to keep the README, GitHub repository About section, talks, and release descriptions consistent.
+This document records the proposed product position and public discovery metadata for TrendSignalForge. Keep it aligned with the [README](../README.md) and [product-readiness decision](PRODUCT-READINESS.md).
 
 ## One-sentence description
 
-GitHub Repository Bootstrap is a GitHub-native foundation for creating and adopting repositories, safely evolving shared engineering standards, and coordinating recoverable agent work through repository-owned state and a single canonical workflow writer.
+TrendSignalForge is a proposed market and competitor intelligence workspace for analyzing permitted public conversations and customer signals to surface sentiment, emerging narratives, risks, and opportunities.
 
-## The problem
+**Maturity:** candidate concept; product implementation and release are deferred. The repository is an engineering foundation, not a functioning social-listening or market-intelligence service.
 
-A repository template is effective at project creation, but it does not by itself solve the ongoing maintenance of shared engineering practices.
+**Naming status:** TrendSignalForge is provisional and not legally or commercially cleared. Naming clearance is a readiness gate.
 
-Teams and individual maintainers commonly face three related problems:
+## The problem space
 
-1. Repeating the same baseline setup across repositories creates maintenance drift.
-2. Blindly synchronizing template files can overwrite destination-specific work or governance.
-3. Moving all lifecycle decisions into a central service can create operational coupling and a new control-plane dependency.
-4. Agent work is fragile across crashes, lost context, and concurrent runs; external managers and state stores solve this by taking repository ownership away from the destination.
+Organizations may need to understand public conversations, customer signals, market narratives, and competitor activity across platforms and languages. These sources are incomplete, biased, subject to changing platform terms, and difficult to sample consistently.
 
-Bootstrap addresses shared-baseline maintenance and agent-work recovery while preserving destination ownership and autonomy.
+A useful intelligence workspace would need to make source coverage, sampling, provenance, uncertainty, and interpretation visible. It must not turn a narrow or manipulated sample into a claim about representative public opinion.
 
-## What the project provides
+The primary buyer, target market, platforms, languages, and first decision workflow remain undecided.
 
-### Initialize new repositories
+## Proposed capability
 
-A new repository can be created from the GitHub template and then initialized through a destination-owned workflow. Initialization is proposed as a pull request and requires destination-side review. GitHub template creation does not copy repository settings, secrets, permissions, or Actions configuration; those remain explicit destination setup and verification tasks.
+Subject to source rights and customer evidence, the concept may support:
+- Monitoring permitted public conversations and customer signals.
+- Organizing observed themes, topics, and sentiment indicators.
+- Tracking emerging narratives and competitor/market signals.
+- Comparing source-grounded observations across defined platforms, languages, and time windows.
+- Presenting analyst-reviewable evidence, uncertainty, and known sampling blind spots.
 
-### Adopt existing repositories
+These are proposed workflow areas, not shipped capabilities. Platform coverage and the sampling methodology must be validated rather than inferred.
 
-An existing project does not need to be recreated. Adoption observes a bounded set of relevant paths at an exact destination commit, produces a read-only plan, classifies ownership, and proposes compatible Bootstrap capabilities and a destination manifest through a reviewable pull request. Project-specific files are preserved; ambiguous collisions fail closed.
+## Source rights, provenance, and sampling
 
-### Update shared capabilities
+Each source requires verified platform terms, API access, licensing/redistribution rights, rate limits, permitted retention, and provenance. Sampling must define platforms, geographies, languages, time windows, query coverage, deduplication, and known blind spots.
 
-Adopters can select an immutable Bootstrap source commit. The updater compares only explicitly `bootstrap-managed` paths, uses recorded content digests to detect local drift, and creates a destination pull request for eligible changes. It does not silently synchronize every repository, delete removed files, overwrite local edits, write directly to the default branch, or merge/enable Auto-merge as part of Apply. After exact PR read-back, the invoking agent may enable Auto-merge separately when all destination-required gates remain enforced.
+Observed public content, model-generated classifications, inferred themes, and analyst interpretation must remain distinct. Public accessibility does not establish a right to collect, retain, redistribute, or profile people.
 
-## Core engineering ideas
+## Privacy and sensitive-attribute boundaries
 
-- **Ownership-aware updates:** `bootstrap-managed`, `repository-owned`, `owner-managed`, and `externally-managed` paths have distinct authority boundaries.
-- **Immutable provenance:** source revisions and destination base commits are pinned so a plan has a reproducible input state.
-- **Digest-based drift detection:** existing content is compared with recorded and expected digests; unexpected local changes become conflicts.
-- **Preview/apply separation:** planning is read-only; apply is bound to the exact destination base, plan digest, and idempotency key.
-- **Concurrency and retry safety:** stale destination state is rejected; retries reuse only matching work rather than overwriting divergent branches.
-- **Pull-request governance:** destination CI and maintainers retain final acceptance and merge authority.
-- **Read-back verification:** the resulting PR head, changed paths, file modes, and content digests are checked before completion is claimed.
-- **Decoupled components:** Bootstrap owns its public baseline and update contract; Gateway can provide authorized orchestration; the destination owns its application, settings, credentials, and final decisions.
-- **Repository-native recovery:** one dedicated open Issue stores the compact Pending Work index; one destination-owned event workflow is its canonical writer; agents read and resume rather than publish state.
-- **Serialized writer and atomic claims:** GitHub Actions concurrency control serializes snapshot publication; deterministic Issue refs use GitHub's atomic create-ref operation to converge concurrent claims.
-- **Rebuild, do not replay:** each refresh reconstructs the snapshot from current GitHub Issues, PRs, and branches. Partial coverage is explicit and never interpreted as proof of absence.
-- **Fail-closed relationships:** ambiguous or unknown links between Issues, branches, and PRs require inspection; stale/orphaned work is not automatically deleted or overwritten.
+A future implementation must address privacy-by-design, data minimization, retention/deletion, tenant isolation, access controls, audit, and takedown/correction requests. Do not infer sensitive personal attributes, profile private individuals, or target people based on sensitive traits.
 
 ## Intended audience
 
-- Senior and Staff engineers maintaining multiple repositories.
-- Tech leads responsible for consistent engineering practices across projects.
-- Platform and developer-experience engineers building lightweight, GitHub-native paved roads.
-- Teams introducing repository-aware AI coding agents and reusable Agent Skills under explicit governance.
+Candidate users may include brand, marketing, strategy, and market-research teams. These are exploratory audiences, not confirmed customers or validated buyers.
 
-The project is especially relevant when maintainers want reusable standards but cannot accept destructive template synchronization or mandatory centralized runtime infrastructure.
+The industry focus, target platforms, geography, languages, reporting cadence, and first measurable decision workflow require direct validation.
 
-## Relationship to current engineering trends
+## What TrendSignalForge is not
 
-Bootstrap has meaningful overlap with several established areas, but should not be described as a complete product in each category:
+- Not a currently operating social-listening or market-intelligence service.
+- Not a representative public-opinion measurement system.
+- Not a guarantee of trend detection or complete competitor coverage.
+- Not a private-person profiling or sensitive-attribute inference tool.
+- Not proof that an observed narrative caused a market outcome.
+- Not a confirmed production integration or validated commercial outcome.
+- Not a finalized or cleared product brand.
 
-| Area | Relationship | Accurate claim |
-|---|---|---|
-| Platform Engineering | Provides reusable repository capabilities and a lightweight paved-road foundation. | A GitHub-native building block for platform engineering, not a complete Internal Developer Platform. |
-| Golden Paths | Packages repeatable repository conventions, workflows, and engineering guidance. | Supports reusable, adaptable engineering paths without forcing every repository to be identical. |
-| Developer Experience | Reduces repeated setup and makes shared practices discoverable and maintainable. | Improves repository onboarding and baseline maintenance. |
-| GitOps / change governance | Uses versioned inputs, declarative ownership metadata, reviewable pull requests, and verification. | Applies Git-based change-control ideas to shared repository files; it is not a general infrastructure reconciler. |
-| Agentic / AI-assisted engineering | Publishes discoverable Agent Skills and repository guidance with explicit triggers and authority boundaries, plus a repository-local recovery index for in-progress work. | Makes repository workflows more agent-operable and recoverable; it is not an autonomous agent runtime or general-purpose multi-agent scheduler. |
+## Readiness gates
 
-Use these connections to explain the engineering context, not as unsupported claims of category leadership or market adoption.
+Implementation remains **DEFER** until:
+1. A named accountable owner and validated buyer/user workflows.
+2. Source inventory with platform terms, API access, licensing/redistribution rights, rate limits, retention, and provenance.
+3. Sampling methodology for platforms, geography, languages, time windows, coverage, deduplication, and blind spots.
+4. Distinction between observed content, model classifications, inferred themes, and analyst interpretation.
+5. Privacy, minimization, retention/deletion, tenant isolation, access, audit, and takedown/correction procedures.
+6. Explicit prohibition on sensitive-attribute inference, private-person profiling, or sensitive-trait targeting.
+7. Multilingual sentiment/topic evaluation including sarcasm, dialect, bots/manipulation, source bias, and representativeness.
+8. Reproducible benchmarks, error analysis, drift monitoring, and security tests.
+9. Non-overlap analysis, approved distribution/support model, and naming clearance.
 
-## What Bootstrap is not
+## Deferred decisions
 
-- Not a repository fleet manager, inventory dashboard, or continuous drift-monitoring service.
-- Not an external control plane, hosted state server, external queue, or central database for Pending Work. The writer queue is GitHub Actions concurrency; the state record is a GitHub Issue in the destination repository.
-- Not a transactional event ledger or strongly consistent task database; the recovery index is eventually consistent and explicitly records incomplete coverage.
-- Not a general-purpose repository lifecycle manager.
-- Not a mechanism for forcing every adopter to the same version or automatically rolling out changes.
-- Not a replacement for destination CI, branch protection, code review, or maintainer judgment.
-- Not a complete Internal Developer Platform or autonomous AI-agent runtime.
+Do not infer the following from the repository name or engineering scaffold:
+- Primary buyer, target market, and first decision workflow.
+- Platforms, source APIs, licensing, redistribution, and retention rights.
+- Geography, language coverage, sampling frame, and time windows.
+- Sentiment/topic taxonomy and evaluation methodology.
+- Privacy, takedown/correction, and tenant-isolation requirements.
+- Analyst review, uncertainty, and reporting semantics.
+- Distribution, support, and final brand.
 
 ## Recommended GitHub About metadata
 
 ### Description
 
-Use this concise description in the repository About field:
+Proposed description:
 
-> GitHub-native repository standards and agent work recovery: one repo-local state Issue, one canonical workflow writer, no external state plane.
+> Market and competitor intelligence workspace concept for permitted public conversations and customer signals.
+
+This describes the proposed scope only; it must not imply that source collection or analysis is implemented.
 
 ### Website
 
-Do not set a separate Website URL until the project has a dedicated documentation site or maintained demo. The README and architecture documents already provide the canonical project entry points; linking the repository back to itself adds little value.
+Do not set a separate website until a dedicated, maintained product documentation site or demo exists.
 
 ### Topics
 
-Recommended initial topics, ordered by relevance:
+Suggested topics after product and naming validation:
+- `market-intelligence`
+- `competitive-intelligence`
+- `social-listening`
+- `customer-insights`
+- `sentiment-analysis`
+- `trend-analysis`
+- `public-data`
 
-- `github-template`
-- `repository-template`
-- `platform-engineering`
-- `developer-experience`
-- `repository-governance`
-- `engineering-standards`
-- `github-actions`
-- `automation`
-- `agent-skills`
-- `ai-agents`
-- `agent-coordination`
-- `agent-recovery`
-
-Keep the topic set focused. Revisit it when the public feature set changes; do not add unrelated popular topics merely to chase search traffic.
+Avoid tags implying representative public opinion, private-person profiling, or sensitive-attribute inference.
 
 ## Public messaging
 
-### Short
+**Short:** A proposed workspace for evidence-aware market and conversation intelligence.
 
-Repository-native engineering standards and recoverable agent work—without an external control plane.
+**Medium:** TrendSignalForge explores permitted public-source monitoring, multilingual theme and sentiment signals, and emerging market narratives with explicit sampling, provenance, privacy, and uncertainty boundaries.
 
-### Medium
-
-Create and adopt repositories, evolve shared engineering standards safely, and recover agent work from repository-owned state with one canonical writer, serialized refreshes, atomic claims, and fail-closed relationship checks.
-
-### Technical differentiator
-
-Unlike a file-copy template or external agent manager, Bootstrap preserves destination ownership. Its Pending Work index lives in one GitHub Issue, is rebuilt by one destination-owned workflow, and is read—not written—by agents. Serialized refreshes and atomic Git ref claims coordinate concurrent work; ambiguous or incomplete evidence fails closed. The snapshot is eventually consistent, not a transactional event log. The complete writer, refresh, claim, and recovery contract is documented in [Pending Work Recovery and Auto-merge Lifecycle](architecture/pending-work-recovery.md). Separately, versioned template updates use explicit ownership, immutable provenance, drift detection, preview/apply binding, and reviewed pull requests.
+**Technical differentiator to validate:** Source-grounded, time-bounded analysis with visible sampling coverage and provenance may help analysts compare narratives without overclaiming representativeness. This remains a hypothesis until validated source rights, sampling, and evaluation evidence exist.
 
 ## Evidence required for stronger claims
 
-Before claiming broad adoption, measurable productivity gains, production-grade compatibility across all agent hosts, or complete end-to-end Gateway operation, publish corresponding evidence. Tests establish deterministic behavior for covered cases; live adopter evidence requires authorized destination runs, reviewed pull requests, exact-head verification, and destination read-back.
+Do not claim representative public opinion, sentiment accuracy, guaranteed trend detection, competitor facts, causal market impact, customer adoption, or commercial outcomes without corresponding evidence. Source rights, sampling validation, multilingual evaluation, privacy controls, and reproducible error analysis are prerequisites.
