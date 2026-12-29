@@ -1,4 +1,29 @@
-# GitHub Repository Bootstrap
+# TrendSignalForge
+
+**Status: candidate — product readiness is deferred.**
+
+TrendSignalForge is a proposed market and competitor intelligence workspace that monitors permitted public conversations and customer signals to identify sentiment, emerging narratives, risks, and opportunities affecting brand and market decisions.
+
+This repository is a prepared engineering foundation only. It does not collect social data, monitor competitors, classify sentiment, detect trends, or provide verified market insight. No source licensing, platform access, sampling methodology, customer workflow, evaluation dataset, or production integration is connected.
+
+## Product readiness boundary
+
+Product implementation remains deferred until the project has:
+- A named accountable owner and direct evidence for distinct buyers/users and validated market-intelligence workflows.
+- A source inventory with verified platform terms, API access, licensing/redistribution rights, rate limits, permitted retention, and provenance.
+- A sampling methodology that defines platforms, geographies, languages, time windows, query coverage, deduplication, and known blind spots.
+- Clear separation between observed public content, model-generated classifications, inferred themes, and analyst interpretation.
+- Privacy-by-design, data minimization, retention/deletion, tenant isolation, access controls, audit, and procedures for takedown/correction requests.
+- Explicit limits against inferring sensitive personal attributes, profiling private individuals, or targeting people based on sensitive traits.
+- Validated sentiment/topic evaluation across languages, sarcasm, dialects, bot/manipulated content, source bias, and representativeness.
+- Reproducible benchmarks, false-positive/negative analysis, drift monitoring, and security testing.
+- Evidence of non-overlap with speech, connector, entity, language, event, and AI-evaluation capabilities, plus an approved distribution/support/naming strategy.
+
+**Naming status:** TrendSignalForge is provisional and not legally or commercially cleared.
+
+Do not claim representative public opinion, guaranteed trend detection, competitor facts, or causal market impact without evidence. No market coverage, sentiment accuracy, or commercial outcome is implemented or verified.
+
+---
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
